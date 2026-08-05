@@ -30,13 +30,21 @@ CREATE TABLE experiment_events (
     variant TEXT NOT NULL
         CHECK (variant IN ('A', 'B')),
     assigned_date TEXT NOT NULL,
-    device_type TEXT
+    device_type TEXT NOT NULL
         CHECK (
-            device_type IN ('mobile', 'desktop')
-            OR device_type IS NULL
+            device_type IN (
+                'mobile',
+                'desktop',
+                'unknown'
+            )
         ),
     customer_type TEXT NOT NULL
-        CHECK (customer_type IN ('new', 'returning')),
+        CHECK (
+            customer_type IN (
+                'new',
+                'returning'
+            )
+        ),
     purchased INTEGER NOT NULL
         CHECK (purchased IN (0, 1)),
     order_value REAL NOT NULL
