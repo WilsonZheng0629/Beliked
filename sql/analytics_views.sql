@@ -25,6 +25,7 @@ SELECT
 FROM experiment_events
 GROUP BY experiment_id, variant;
 
+
 CREATE VIEW daily_metrics AS
 SELECT
     experiment_id,
@@ -40,6 +41,7 @@ SELECT
     ROUND(AVG(refunded), 4) AS refund_rate
 FROM experiment_events
 GROUP BY experiment_id, assigned_date, variant;
+
 
 CREATE VIEW segment_metrics AS
 SELECT
